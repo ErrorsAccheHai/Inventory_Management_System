@@ -1,0 +1,40 @@
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+/* Make wide tables scrollable on small screens */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.data-table th {
+  background: linear-gradient(45deg, var(--accent) 0%, #e76f51 100%);
+  color: #ffffff;
+  font-weight: 700;
+  position: sticky;
+  top: 0;
+}
+
+.data-table tr:hover {
+  background-color: var(--panel-bg);
+}
+
+.status-available {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.status-not-working {
+  color: #dc3545;
+  font-weight: bold;
+}

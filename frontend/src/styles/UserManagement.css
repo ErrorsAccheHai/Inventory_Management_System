@@ -1,0 +1,822 @@
+/* User Management Container */
+.user-management-container {
+  padding: 1rem;
+}
+
+.management-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--card-border);
+}
+
+.management-header h3 {
+  font-size: 1.5rem;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+/* Add User Form */
+.add-user-form {
+  background: var(--panel-bg);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+  border: 1px solid var(--card-border);
+}
+
+.add-user-form h4 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  font-size: 0.95rem;
+  transition: border-color 0.3s;
+  background: var(--panel-bg);
+  color: var(--text-color);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.1);
+}
+
+/* Room Selector */
+.room-allocation-section {
+  grid-column: 1 / -1;
+  background: var(--panel-bg);
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+}
+
+.room-allocation-section .required-label {
+  font-size: 1.1rem;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.room-allocation-section .required-label::after {
+  content: '*';
+  color: #dc3545;
+  font-size: 1.2rem;
+  margin-left: 0.2rem;
+}
+
+.help-text {
+  font-size: 0.85rem;
+  color: var(--muted-color);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-style: italic;
+}
+
+.help-text i {
+  color: var(--primary);
+}
+
+.no-rooms-message {
+  padding: 1rem;
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  color: #721c24;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.selected-rooms-summary {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--panel-bg);
+  border-radius: 4px;
+  border-left: 4px solid var(--primary);
+  font-size: 0.9rem;
+  border: 1px solid var(--card-border);
+}
+
+.selected-rooms-summary.edit-mode {
+  background: var(--panel-bg);
+  border-left-color: var(--primary);
+}
+
+.selected-rooms-summary strong {
+  color: var(--text-color);
+  margin-right: 0.5rem;
+}
+
+.warning-text {
+  color: #856404;
+  font-weight: 600;
+}
+
+.success-text {
+  color: #155724;
+  font-weight: 600;
+}
+
+.room-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 0.5rem;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--panel-bg);
+  border-radius: 4px;
+  border: 1px solid var(--card-border);
+}
+
+.room-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: var(--panel-bg);
+  border: 2px solid var(--card-border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.room-checkbox:hover {
+  background: var(--panel-bg);
+  border-color: var(--primary);
+}
+
+.room-checkbox input[type="checkbox"]:checked + .room-label {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.room-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.room-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.room-label strong {
+  font-size: 0.95rem;
+  color: var(--text-color);
+}
+
+.room-label small {
+  font-size: 0.8rem;
+  color: var(--muted-color);
+}
+
+/* Admin Grid */
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.5rem;
+}
+
+.admin-card {
+  background: var(--panel-bg);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid var(--card-border);
+}
+
+.admin-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.admin-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Changed from flex-start to center for proper vertical alignment */
+  gap: 1rem; /* Add gap between title and buttons */
+  flex-wrap: wrap; /* Allow wrapping on very small screens */
+  min-height: 80px; /* Minimum height to prevent cramping */
+}
+
+.admin-header h4 {
+  margin: 0;
+  font-size: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1 1 auto; /* Allow h4 to grow but also shrink */
+  min-width: 0; /* Allow text to wrap/truncate properly */
+}
+
+.admin-id {
+  font-size: 0.75rem;
+  opacity: 0.9;
+  font-weight: normal;
+  word-break: break-all; /* Break long IDs if needed */
+}
+
+.admin-actions {
+  display: flex;
+  gap: 0.75rem; /* Spacing between buttons */
+  align-items: center;
+  flex-wrap: nowrap; /* Keep buttons in one line within header */
+  flex-shrink: 0; /* Prevent buttons from shrinking */
+  align-self: center; /* Ensure vertical centering */
+}
+
+.admin-actions button {
+  /* Equal sizing and alignment */
+  padding: 0.5rem 1rem;
+  min-height: 36px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  
+  /* Smooth transitions */
+  transition: all 0.3s ease;
+  
+  /* Flex layout for icon + text alignment */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  
+  /* Prevent text overflow */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  
+  /* Better touch targets for mobile */
+  min-width: fit-content;
+  
+  /* Subtle shadow for depth */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.admin-actions button:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Edit Button - Green */
+.btn-edit {
+  background: #28a745;
+  color: white;
+}
+
+.btn-edit:hover {
+  background: #1e7e34; /* Darker green on hover */
+  box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-edit:focus {
+  outline: 2px solid #28a745;
+  outline-offset: 2px;
+}
+
+/* Delete Button - Red */
+.btn-delete {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #bd2130; /* Darker red on hover */
+  box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-delete:focus {
+  outline: 2px solid #dc3545;
+  outline-offset: 2px;
+}
+
+/* Save Button - Blue */
+.btn-save {
+  background: #007bff;
+  color: white;
+}
+
+.btn-save:hover {
+  background: #0056b3; /* Darker blue on hover */
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-save:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+/* Cancel Button - Gray */
+.btn-cancel {
+  background: #6c757d;
+  color: white;
+}
+
+.btn-cancel:hover {
+  background: #545b62; /* Darker gray on hover */
+  box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-cancel:focus {
+  outline: 2px solid #6c757d;
+  outline-offset: 2px;
+}
+
+/* Dark mode adaptations */
+[data-theme='dark'] .admin-actions button {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='dark'] .btn-edit {
+  background: #2ecc55;
+}
+
+[data-theme='dark'] .btn-edit:hover {
+  background: #25a245; /* Even darker for dark mode */
+  box-shadow: 0 4px 8px rgba(46, 204, 85, 0.4);
+}
+
+[data-theme='dark'] .btn-delete {
+  background: #e74c3c;
+}
+
+[data-theme='dark'] .btn-delete:hover {
+  background: #c0392b; /* Even darker for dark mode */
+  box-shadow: 0 4px 8px rgba(231, 76, 60, 0.4);
+}
+
+[data-theme='dark'] .btn-save {
+  background: #3498db;
+}
+
+[data-theme='dark'] .btn-save:hover {
+  background: #2980b9;
+  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.4);
+}
+
+[data-theme='dark'] .btn-cancel {
+  background: #7f8c8d;
+}
+
+[data-theme='dark'] .btn-cancel:hover {
+  background: #5d6d70;
+  box-shadow: 0 4px 8px rgba(127, 140, 141, 0.4);
+}
+
+/* Dark mode admin card and header styling */
+[data-theme='dark'] .admin-card {
+  background: var(--panel-bg);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='dark'] .admin-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='dark'] .admin-header {
+  background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='dark'] .admin-header h4 {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .admin-id {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme='dark'] .edit-input {
+  background: rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+[data-theme='dark'] .edit-input:focus {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: var(--primary);
+}
+
+.admin-details {
+  padding: 1.5rem;
+}
+
+.admin-details p {
+  margin: 0.75rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.admin-details strong {
+  color: var(--text-color);
+  min-width: 110px;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.admin-details i {
+  color: var(--primary);
+  width: 16px;
+}
+
+/* Edit Inputs */
+.edit-input,
+.edit-input-small {
+  padding: 0.4rem 0.6rem;
+  border: 2px solid var(--primary);
+  border-radius: 4px;
+  font-size: 0.95rem;
+  background: var(--panel-bg);
+  color: var(--text-color);
+}
+
+.edit-input {
+  width: 100%;
+  max-width: 250px;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.edit-input-small {
+  width: 100%;
+  max-width: 200px;
+}
+
+/* Room Management */
+.admin-rooms {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.admin-rooms > strong {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-color);
+}
+
+.room-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.room-tag {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  background: var(--panel-bg);
+  color: var(--primary);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid var(--card-border);
+}
+
+.room-tag.all-rooms {
+  background: #d4edda;
+  color: #155724;
+  border-color: #c3e6cb;
+}
+
+.room-count {
+  font-size: 0.85rem;
+  color: var(--muted-color);
+  margin-top: 0.5rem;
+}
+
+/* Room Editor */
+.room-editor {
+  margin-top: 0.5rem;
+}
+
+.room-editor .help-text {
+  margin-bottom: 0.75rem;
+  padding: 0.5rem;
+  background: var(--panel-bg);
+  border-radius: 4px;
+  border: 1px solid var(--card-border);
+}
+
+.room-checkboxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.5rem;
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 0.75rem;
+  background: var(--panel-bg);
+  border-radius: 4px;
+  border: 2px solid var(--card-border);
+}
+
+.room-checkboxes .room-checkbox {
+  padding: 0.6rem;
+  background: var(--panel-bg);
+  border: 2px solid var(--card-border);
+}
+
+.room-checkboxes .room-checkbox:hover {
+  border-color: var(--primary);
+  background: var(--panel-bg);
+}
+
+.room-checkboxes .room-checkbox input[type="checkbox"]:checked + .room-label {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--card-border);
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary);
+  filter: brightness(0.9);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(42, 157, 143, 0.3);
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #5a6268;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .management-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .admin-header {
+    /* Keep header layout but allow more flexibility */
+    padding: 1rem;
+    gap: 0.75rem;
+    min-height: 70px;
+  }
+
+  .admin-header h4 {
+    font-size: 1.1rem;
+  }
+
+  .admin-actions {
+    gap: 0.5rem;
+    flex-wrap: wrap; /* Allow wrapping on tablets */
+  }
+
+  .admin-actions button {
+    flex: 0 1 auto; /* Allow buttons to shrink if needed */
+  }
+
+  .room-selector {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Optimize for mobile screens */
+  .admin-header {
+    padding: 0.875rem;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: auto;
+    gap: 0.75rem;
+  }
+
+  .admin-header h4 {
+    font-size: 1rem;
+  }
+
+  .admin-id {
+    font-size: 0.7rem;
+  }
+
+  .admin-actions {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .admin-actions button {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.8rem;
+    min-height: 32px;
+    gap: 0.3rem;
+  }
+
+  /* Keep icons visible but make them smaller */
+  .admin-actions button i {
+    font-size: 0.85em;
+  }
+}
+
+/* Very small screens - compact button layout */
+@media (max-width: 360px) {
+  .admin-header {
+    padding: 0.75rem;
+  }
+
+  .admin-actions button {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.75rem;
+    min-height: 30px;
+  }
+
+  /* Hide button text and show only icons with title attribute for space */
+  .admin-actions button span {
+    display: none;
+  }
+
+  .admin-actions button i {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+}
+
+/* ── User Search Bar ─────────────────────────── */
+.user-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 8px;
+}
+
+.user-search-input-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.user-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-color);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.user-search-input {
+  width: 100%;
+  padding: 10px 36px 10px 36px;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--panel-bg);
+  color: var(--text-color);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.user-search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.15);
+}
+
+.user-search-clear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--muted-color);
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 2px 4px;
+  line-height: 1;
+}
+
+.user-search-clear:hover {
+  color: var(--text-color);
+}
+
+.user-search-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.search-result-info {
+  font-size: 0.88rem;
+  color: var(--muted-color);
+  margin: 0 0 12px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+  font-size: inherit;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.link-btn:hover {
+  opacity: 0.8;
+}
