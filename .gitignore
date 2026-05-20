@@ -21,6 +21,16 @@ yarn-error.log*
 uploads/
 backend/uploads/
 
+# Documents and generated media
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tiff
+*.svg
+
 # Editor directories
 .vscode/
 .idea/
