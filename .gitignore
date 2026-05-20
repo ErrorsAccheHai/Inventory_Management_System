@@ -26,6 +26,8 @@ backend/uploads/
 
 # Documents and generated media
 *.pdf
+*.docx
+*.pptx
 *.png
 *.jpg
 *.jpeg
