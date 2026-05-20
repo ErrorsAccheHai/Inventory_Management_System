@@ -10,6 +10,9 @@ frontend/build/
 .env
 backend/.env
 frontend/.env
+.env.local
+backend/.env.local
+frontend/.env.local
 
 # Log files
 npm-debug.log*
@@ -31,6 +34,12 @@ backend/uploads/
 *.tiff
 *.svg
 
+# Build and cache directories
+**/build/
+**/dist/
+**/.cache/
+frontend/.cache/
+
 # Editor directories
 .vscode/
 .idea/
@@ -41,4 +50,7 @@ Thumbs.db
 
 # Temporary files
 *.tmp
+*.bak
+*.swp
+*.swo
 ~$*
